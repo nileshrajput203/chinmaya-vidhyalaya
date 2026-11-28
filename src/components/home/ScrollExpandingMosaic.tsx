@@ -65,7 +65,7 @@ export const ScrollExpandingMosaic: React.FC = () => {
           ------------------------------------------------------------------ */}
       <div
         ref={containerRef}
-        className="hidden md:block relative w-full h-[220vh]"
+        className="hidden md:block relative w-full h-[155vh]"
       >
         <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-center items-center px-[3%] pt-4 pb-6 box-border">
           
@@ -81,7 +81,7 @@ export const ScrollExpandingMosaic: React.FC = () => {
               style={{ color: 'var(--color-text)' }}
               className="text-[16px] sm:text-[20px] lg:text-[26px] uppercase font-bold tracking-[0.28em] leading-tight font-sans"
             >
-              WELCOME TO
+              EXPLORE THE SPIRIT OF
             </p>
             <h2
               style={{ color: 'var(--color-primary)' }}
@@ -154,10 +154,13 @@ export const ScrollExpandingMosaic: React.FC = () => {
                   poster={CAMPUS_VIDEO.poster}
                   muted
                   playsInline
-                  autoPlay={!shouldReduceMotion}
+                  autoPlay={false}
                   loop
-                  preload="metadata"
-                  className="w-full h-full object-contain relative z-10"
+                  preload="none"
+                  disablePictureInPicture
+                  disableRemotePlayback
+                  controlsList="nodownload nofullscreen noremoteplayback"
+                  className="w-full h-full object-contain relative z-10 pointer-events-none"
                 >
                   <source src="/videos/campus-life-1080p.mp4" type="video/mp4" />
                 </video>
@@ -210,7 +213,7 @@ export const ScrollExpandingMosaic: React.FC = () => {
             style={{ color: 'var(--color-text)' }}
             className="text-xl uppercase font-bold tracking-widest font-sans"
           >
-            WELCOME TO
+            EXPLORE THE SPIRIT OF
           </p>
           <h2
             style={{ color: 'var(--color-primary)' }}
@@ -230,7 +233,10 @@ export const ScrollExpandingMosaic: React.FC = () => {
             autoPlay
             loop
             preload="metadata"
-            className="w-full h-full object-cover"
+            disablePictureInPicture
+            disableRemotePlayback
+            controlsList="nodownload nofullscreen noremoteplayback"
+            className="w-full h-full object-cover pointer-events-none"
           >
             <source src="/videos/campus-life-1080p.mp4" type="video/mp4" />
           </video>
@@ -278,16 +284,43 @@ export const ScrollExpandingMosaic: React.FC = () => {
           <img
             src="/images/Chinmaya_Logo.png"
             alt=""
-            className="w-full h-full object-contain filter grayscale contrast-125 opacity-70"
+            className="w-full h-full object-contain"
           />
         </div>
 
-        {/* Centered Paragraph, max-width ~480px, 18-20px, line-height 1.6 */}
-        <p
-          style={{ color: 'var(--color-text)' }}
-          className="max-w-[480px] text-[18px] sm:text-[20px] leading-[1.6] font-sans text-balance"
-        >
-          Rooted in the timeless wisdom of the <strong>Chinmaya Vision Programme</strong>, our school nurtures <strong>scholastic distinction</strong>, integrated character, and intellectual agility for pupils from <strong>Nursery through Grade XII</strong>.
+        {/* Centered Sanskrit Motto (Website-Aligned Saffron-Gold Shimmer) */}
+        <style>{`
+          @keyframes goldShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+          }
+          .gold-glitter-text {
+            background-image: linear-gradient(
+              110deg,
+              #9A4506 0%,
+              #DF711B 22%,
+              #FFB740 38%,
+              #FFE4A3 50%,
+              #FFB740 62%,
+              #DF711B 78%,
+              #9A4506 100%
+            );
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: goldShimmer 4.5s ease-in-out infinite;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .gold-glitter-text {
+              animation: none;
+              background-position: 50% 50%;
+            }
+          }
+        `}</style>
+        <p className="gold-glitter-text py-4 px-2 text-4xl sm:text-5xl lg:text-[56px] xl:text-[64px] font-serif font-bold tracking-wide leading-[1.8] drop-shadow-[0_2px_10px_rgba(223,113,27,0.28)] m-0">
+          विद्या ददाति विनयम
         </p>
       </div>
     </div>

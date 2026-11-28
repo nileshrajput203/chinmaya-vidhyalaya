@@ -17,8 +17,9 @@ import { NoticeEventBoard } from '../../components/home/NoticeEventBoard';
 import { ScrollExpandingMosaic } from '../../components/home/ScrollExpandingMosaic';
 
 import { ChinmayaVisionPillarsShowcase } from '../../components/home/ChinmayaVisionPillarsShowcase';
-import { HeroScrollytellingFilm } from '../../components/home/HeroScrollytellingFilm';
+import { HeroBannerSection } from '../../components/home/HeroBannerSection';
 import { MobileHeroSection } from '../../components/home/MobileHeroSection';
+import { MissionVisionBulletinSection } from '../../components/home/MissionVisionBulletinSection';
 import { BannerCarousel } from '../../components/home/BannerCarousel';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 
@@ -30,7 +31,7 @@ const GUIDING_QUOTES = [
     quote: '"Children are not vessels to be filled, but lamps to be lit. When you ignite the noble flame within a child, you illuminate generations."',
     author: 'Pujya Gurudev Swami Chinmayananda',
     role: 'Founder of Chinmaya Mission',
-    image: '/images/swami_chinmayananda_square.webp',
+    image: '/images/quotes/swami_quote_1.webp',
     label: 'VISION OF PUJYA GURUDEV',
   },
   {
@@ -38,7 +39,7 @@ const GUIDING_QUOTES = [
     quote: '"Happiness depends on what you can give, not on what you can get."',
     author: 'Pujya Gurudev Swami Chinmayananda',
     role: 'Founder of Chinmaya Mission',
-    image: '/images/swamiji.webp',
+    image: '/images/quotes/swami_quote_2.webp',
     label: 'ON HAPPINESS',
   },
   {
@@ -46,7 +47,7 @@ const GUIDING_QUOTES = [
     quote: '"Stand up, be bold, be strong. Take the whole responsibility on your own shoulders, and know that you are the creator of your own destiny."',
     author: 'Pujya Gurudev Swami Chinmayananda',
     role: 'Founder of Chinmaya Mission',
-    image: '/images/swami.jpeg',
+    image: '/images/quotes/swami_quote_3.webp',
     label: 'ON COURAGE & CHARACTER',
   },
 ];
@@ -57,6 +58,17 @@ export const HomePage: React.FC = () => {
   const [selectedGalleryImg, setSelectedGalleryImg] = useState<string | null>(null);
   const [isAdmissionDrawerOpen, setIsAdmissionDrawerOpen] = useState<boolean>(false);
   const [activeQuote, setActiveQuote] = useState<number>(0);
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   // Lock body/Lenis scrolling when enlarged gallery image is active
   useBodyScrollLock(!!selectedGalleryImg);
@@ -96,14 +108,7 @@ export const HomePage: React.FC = () => {
     return () => clearInterval(timer);
   }, [isQuoteHovered]);
 
-  // Desktop detection for responsive component mounting
-  const [isDesktop, setIsDesktop] = useState(() => typeof window !== 'undefined' ? window.innerWidth >= 1024 : true);
 
-  useEffect(() => {
-    const handleResize = () => setIsDesktop(window.innerWidth >= 1024);
-    window.addEventListener('resize', handleResize, { passive: true });
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   const currentQuote = SHUFFLED_QUOTES[activeQuote];
 
@@ -112,16 +117,22 @@ export const HomePage: React.FC = () => {
       
       {/* ----------------------------------------------------
           SECTION 01 - HERO SECTION
-          Desktop (>= 1024px): Master Scrollytelling Film
-          Mobile (< 1024px): School Campus Hero & 2x2 Stats Grid (Navkar-inspired)
+          DESKTOP: BANNER + VISION/MISSION/EVENTS BULLETIN
+          MOBILE: MOBILE HERO SHOWCASE (BEFORE WE VALUE)
          ---------------------------------------------------- */}
-      <div className="hidden lg:block">
-        {isDesktop && <HeroScrollytellingFilm onOpenAdmissions={() => setIsAdmissionDrawerOpen(true)} />}
-      </div>
+      {isDesktop ? (
+        <>
+          <HeroBannerSection />
+          <MissionVisionBulletinSection />
+        </>
+      ) : (
+        <MobileHeroSection onOpenAdmissions={() => setIsAdmissionDrawerOpen(true)} />
+      )}
 
-      <div className="block lg:hidden">
-        {!isDesktop && <MobileHeroSection onOpenAdmissions={() => setIsAdmissionDrawerOpen(true)} />}
-      </div>
+      {/* ----------------------------------------------------
+          SECTION 03 - SCROLL-EXPANDING MEDIA MOSAIC (WELCOME TO CHINMAYA VIDYALAYA)
+         ---------------------------------------------------- */}
+      <ScrollExpandingMosaic />
 
       {/* ----------------------------------------------------
           SECTION 02 - SCROLL-JACKED HORIZONTAL PANEL GALLERY
@@ -137,30 +148,33 @@ export const HomePage: React.FC = () => {
       <BannerCarousel />
 
       {/* ----------------------------------------------------
-          SECTION 2.6 - SPORTS BANNER
+          SECTION 2.6 - BANNER 2
          ---------------------------------------------------- */}
-      <section className="w-full bg-white relative overflow-hidden" aria-label="Campus Sports Banner">
-        <img 
-          src="/sports-banner.webp?v=20261022" 
-          alt="Chinmaya Vidyalaya Sports Banner - The Game Unites Us" 
-          loading="lazy"
-          decoding="async"
-          className="w-full h-auto object-contain block"
-        />
+      <section className="w-full bg-white relative overflow-hidden" aria-label="Chinmaya Vidyalaya Tarapur Banner 2">
+        <picture>
+          <source srcSet="/banner-2.webp?v=1" type="image/webp" />
+          <img 
+            src="/banner-2.png?v=1" 
+            alt="Chinmaya Vidyalaya Tarapur Promotional Banner" 
+            loading="lazy"
+            decoding="async"
+            className="w-full h-auto object-contain block"
+          />
+        </picture>
       </section>
 
       {/* ----------------------------------------------------
           SECTION 03 - PRINCIPAL LEADERSHIP & DISTINCTION SPOTLIGHT
          ---------------------------------------------------- */}
-      <section className="py-10 sm:py-14 lg:py-8 lg:h-screen flex items-center bg-white overflow-hidden">
+      <section className="py-10 sm:py-12 lg:py-14 bg-white overflow-hidden">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             
             {/* Principal Photo */}
             <div className="lg:col-span-5 relative editorial-reveal">
               <div className="bg-white p-2.5 border border-slate-200 shadow-sm">
-                <div className="border border-slate-200 bg-white flex items-center justify-center min-h-[280px]">
-                  <div className="p-5 text-center space-y-3">
+                <div className="border border-slate-200 bg-white flex items-center justify-center py-6 px-5">
+                  <div className="text-center space-y-3">
                     {/* Official Photograph of Principal Mam */}
                     <div className="relative w-32 h-32 sm:w-36 sm:h-36 mx-auto rounded-full p-1 bg-gradient-to-tr from-[#DF711B] via-amber-300 to-[#DF711B] shadow-md shrink-0">
                       <img
@@ -184,7 +198,7 @@ export const HomePage: React.FC = () => {
                         {OFFICIAL_PRINCIPAL_INFO.name}
                       </h4>
                       <p className="text-[10px] sm:text-[11px] font-mono font-bold text-[#DF711B] uppercase tracking-wider">
-                        {OFFICIAL_PRINCIPAL_INFO.designation} & Member of the Board
+                        {OFFICIAL_PRINCIPAL_INFO.designation} &amp; Member of the Board
                       </p>
                       <p className="text-[11px] text-[#777777] font-sans">
                         Chinmaya Vidyalaya • Affiliation No: 1130058 (Code: 30040)
@@ -200,27 +214,27 @@ export const HomePage: React.FC = () => {
                     {OFFICIAL_PRINCIPAL_INFO.name}
                   </h3>
                   <p className="text-[10px] text-[#FFF7DF] font-mono uppercase tracking-widest">
-                    Educationist & Institutional Leader
+                    Educationist &amp; Institutional Leader
                   </p>
                 </div>
               </div>
             </div>
 
             {/* Principal Message & Honors */}
-            <div className="lg:col-span-7 space-y-4 editorial-reveal">
-              <div className="space-y-1">
+            <div className="lg:col-span-7 space-y-5 editorial-reveal">
+              <div className="space-y-1.5">
                 <span className="block text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] text-[#DF711B] font-bold">
-                  LEADERSHIP & DISTINCTION • PRINCIPAL'S DESK
+                  LEADERSHIP &amp; DISTINCTION • PRINCIPAL'S DESK
                 </span>
                 <h2 className="font-display text-[26px] sm:text-[36px] lg:text-[42px] font-black text-[#181818] tracking-tight leading-[1.04] uppercase m-0">
                   GUIDED BY VISIONARY LEADERSHIP
                 </h2>
               </div>
 
-              <div className="pt-2 flex items-center gap-4">
+              <div className="pt-1 flex items-center gap-4">
                 <Link
                   to="/about/management"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#181818] hover:bg-[#DF711B] text-[#FFFFFF] font-sans font-bold text-[10px] sm:text-[11px] uppercase tracking-wider transition-colors select-none"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#181818] hover:bg-[#DF711B] text-[#FFFFFF] font-sans font-bold text-[10px] sm:text-[11px] uppercase tracking-wider transition-colors select-none"
                 >
                   <span className="text-[#FFB740] font-bold text-xs">›</span>
                   <span>BOARD OF MANAGEMENT</span>
@@ -247,7 +261,7 @@ export const HomePage: React.FC = () => {
       {/* ----------------------------------------------------
           SECTION 05 - EXPLORE OUR LABORATORIES & SANCTUARIES
          ---------------------------------------------------- */}
-      <section className="py-14 sm:py-20 bg-white relative overflow-hidden">
+      <section className="py-10 sm:py-14 bg-white relative overflow-hidden">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
           
           {/* Centered Section Header */}
@@ -364,11 +378,6 @@ export const HomePage: React.FC = () => {
       <NoticeEventBoard />
 
       {/* ----------------------------------------------------
-          SECTION 05.6 - SCROLL-EXPANDING MEDIA MOSAIC
-         ---------------------------------------------------- */}
-      <ScrollExpandingMosaic />
-
-      {/* ----------------------------------------------------
           SECTION 05.65 - SIGN BANNER
          ---------------------------------------------------- */}
       <section className="w-full bg-white relative overflow-hidden" aria-label="Campus Sign Banner">
@@ -429,7 +438,7 @@ export const HomePage: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
-                className="bg-white text-[#181C20] p-8 md:p-12 lg:p-16 border border-slate-200 shadow-sm flex flex-col md:flex-row items-center gap-8 lg:gap-12"
+                className="bg-white text-[#181C20] p-6 sm:p-8 lg:p-10 border border-slate-200 shadow-sm flex flex-col md:flex-row items-center gap-6 lg:gap-10"
               >
                 {/* Author Image - upright with zero cut issues */}
                 <div className="w-32 h-32 sm:w-40 sm:h-40 lg:w-48 lg:h-48 rounded-lg overflow-hidden border-2 border-[#DF711B]/40 shadow-md shrink-0 bg-white p-1 flex items-center justify-center">
@@ -437,8 +446,14 @@ export const HomePage: React.FC = () => {
                     key={currentQuote.image}
                     src={currentQuote.image}
                     alt={currentQuote.author}
-                    className="w-full h-full object-contain object-center rounded-md"
+                    className="w-full h-full object-cover object-center rounded-md"
                     loading="eager"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (target.src.endsWith('.webp')) {
+                        target.src = target.src.replace('.webp', '.jpg');
+                      }
+                    }}
                   />
                 </div>
 
@@ -575,20 +590,20 @@ export const HomePage: React.FC = () => {
       {/* ----------------------------------------------------
           SECTION 08 - MASTER FINAL CONVERSION BANNER (ADMISSIONS)
          ---------------------------------------------------- */}
-      <section className="py-14 sm:py-20 md:py-28 bg-[#DF711B] text-white relative overflow-hidden shadow-2xl">
+      <section className="py-14 sm:py-20 md:py-28 bg-gradient-to-br from-[#0B1D30] via-[#122842] to-[#0B1D30] text-white relative overflow-hidden shadow-2xl border-b border-white/10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-5 sm:space-y-7 relative z-10">
           
-          <div className="inline-flex items-center gap-2 bg-white/10 px-3.5 py-1.5 text-[10px] sm:text-[11px] font-mono tracking-widest text-[#FFB740] uppercase font-bold border border-white/20 rounded-full">
-            <GraduationCap className="w-4 h-4" />
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-[#DF711B]/20 px-2.5 sm:px-3.5 py-1.5 text-[8.5px] xs:text-[9.5px] sm:text-[11px] font-mono tracking-normal sm:tracking-widest text-[#F28524] uppercase font-bold border border-[#DF711B]/45 rounded-full whitespace-nowrap max-w-full">
+            <GraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
             <span>SESSION 2027-28 ADMISSIONS OPEN (NURSERY TO CLASS 11)</span>
           </div>
 
           <h2 className="font-cinzel text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.08] uppercase">
-            SHAPE A FUTURE OF <br className="hidden sm:inline" />
-            <span className="text-[#FFB740]">WISDOM AND DISTINCTION.</span>
+            SHAPE YOUR FUTURE WITH <br className="hidden sm:inline" />
+            <span className="text-[#F28524]">WISDOM AND DISTINCTION</span>
           </h2>
 
-          <p className="text-xs sm:text-base md:text-lg text-white/90 max-w-2xl mx-auto font-normal leading-relaxed">
+          <p className="text-xs sm:text-base md:text-lg text-slate-200 max-w-2xl mx-auto font-normal leading-relaxed">
             Join the Chinmaya Vidyalaya family in Boisar / Tarapur. Download application forms, schedule a campus visit, or connect with our academic admissions office today.
           </p>
 
@@ -596,24 +611,24 @@ export const HomePage: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsAdmissionDrawerOpen(true)}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-white hover:bg-[#181C20] text-[#DF711B] hover:text-white font-sans font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-[#DF711B] hover:bg-[#C45B0E] text-white font-sans font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg cursor-pointer"
             >
-              <span className="text-[#DF711B] font-bold text-sm">›</span>
+              <span className="text-white/90 font-bold text-sm">›</span>
               <span>APPLY ONLINE & DOWNLOAD FORMS</span>
             </button>
 
             <Link
               to="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-transparent hover:bg-white/10 text-white border border-white/40 font-sans font-bold text-xs uppercase tracking-wider rounded-xl transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-sans font-bold text-xs uppercase tracking-wider rounded-xl transition-all"
             >
-              <span className="text-[#FFB740] font-bold text-sm">›</span>
+              <span className="text-[#F28524] font-bold text-sm">›</span>
               <span>CONTACT CAMPUS OFFICE</span>
             </Link>
           </div>
 
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-[11px] sm:text-xs font-mono text-white/80">
+          <div className="pt-4 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-[11px] sm:text-xs font-mono text-slate-300">
             <span className="flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#FFB740]" />
+              <MapPin className="w-3.5 h-3.5 text-[#F28524]" />
               P-201 MIDC Area, Boisar 401501
             </span>
             <span className="hidden sm:inline">•</span>
