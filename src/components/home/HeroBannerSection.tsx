@@ -53,7 +53,6 @@ const GRADE_OPTIONS = [
 export const HeroBannerSection: React.FC = () => {
   const { showSuccess, showToast } = useToast();
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const touchStartXRef = useRef<number | null>(null);
 
@@ -66,14 +65,14 @@ export const HeroBannerSection: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  // Auto-advance carousel
+  // Auto-advance carousel every 3 seconds
   useEffect(() => {
-    if (isPaused || HERO_SLIDES.length <= 1) return;
+    if (HERO_SLIDES.length <= 1) return;
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5500);
+    }, 3000);
     return () => clearInterval(timer);
-  }, [isPaused]);
+  }, [currentSlide]);
 
   const handlePrev = () => {
     setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
@@ -151,8 +150,6 @@ export const HeroBannerSection: React.FC = () => {
   return (
     <section
       className="relative w-full bg-[#121518] overflow-hidden select-none"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       aria-label="Chinmaya Vidyalaya Tarapur Hero Banner and Admissions Enquiry"
