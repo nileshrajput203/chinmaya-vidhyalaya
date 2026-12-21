@@ -148,22 +148,6 @@ export const HomePage: React.FC = () => {
       <BannerCarousel />
 
       {/* ----------------------------------------------------
-          SECTION 2.6 - BANNER 2
-         ---------------------------------------------------- */}
-      <section className="w-full bg-white relative overflow-hidden" aria-label="Chinmaya Vidyalaya Tarapur Banner 2">
-        <picture>
-          <source srcSet="/banner-2.webp?v=1" type="image/webp" />
-          <img 
-            src="/banner-2.png?v=1" 
-            alt="Chinmaya Vidyalaya Tarapur Promotional Banner" 
-            loading="lazy"
-            decoding="async"
-            className="w-full h-auto object-contain block"
-          />
-        </picture>
-      </section>
-
-      {/* ----------------------------------------------------
           SECTION 03 - PRINCIPAL LEADERSHIP & DISTINCTION SPOTLIGHT
          ---------------------------------------------------- */}
       <section className="py-10 sm:py-12 lg:py-14 bg-white overflow-hidden">
